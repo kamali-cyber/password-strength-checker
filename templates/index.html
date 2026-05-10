@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Checker</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 380px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2{
+            margin-bottom: 20px;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        .strength{
+            margin-top: 15px;
+            padding: 10px;
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        button{
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover{
+            background: #0056b3;
+        }
+
+        .checkbox{
+            margin-top: 15px;
+            text-align: left;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Password Strength Checker</h2>
+
+    <input 
+        type="password"
+        id="password"
+        placeholder="Enter Password"
+        onkeyup="checkStrength()"
+    >
+
+    <div class="checkbox">
+        <input type="checkbox" onclick="togglePassword()" style="width:auto;">
+        Show Password
+    </div>
+
+    <div id="strengthBox" class="strength" style="background:gray;">
+        Enter Password
+    </div>
+
+    <button onclick="generatePassword()">
+        Generate Strong Password
+    </button>
+
+</div>
+
+<script>
+
+function checkStrength(){
+
+    let password = document.getElementById("password").value;
+    let strengthBox = document.getElementById("strengthBox");
+
+    let strength = 0;
+
+    if(password.length >= 8){
+        strength++;
+    }
+
+    if(/[A-Z]/.test(password)){
+        strength++;
+    }
+
+    if(/[0-9]/.test(password)){
+        strength++;
+    }
+
+    if(/[!@#$%^&*(),.?":{}|<>]/.test(password)){
+        strength++;
+    }
+
+    if(password.length == 0){
+        strengthBox.innerHTML = "Enter Password";
+        strengthBox.style.background = "gray";
+    }
+
+    else if(strength <= 1){
+        strengthBox.innerHTML = "Weak Password";
+        strengthBox.style.background = "red";
+    }
+
+    else if(strength == 2 || strength == 3){
+        strengthBox.innerHTML = "Medium Password";
+        strengthBox.style.background = "orange";
+    }
+
+    else{
+        strengthBox.innerHTML = "Strong Password";
+        strengthBox.style.background = "green";
+    }
+}
+
+function togglePassword(){
+
+    let passwordField = document.getElementById("password");
+
+    if(passwordField.type === "password"){
+        passwordField.type = "text";
+    }
+    else{
+        passwordField.type = "password";
+    }
+}
+
+function generatePassword(){
+
+    let characters =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+
+    let password = "";
+
+    for(let i = 0; i < 12; i++){
+
+        password += characters.charAt(
+            Math.floor(Math.random() * characters.length)
+        );
+    }
+
+    document.getElementById("password").value = password;
+
+    checkStrength();
+}
+
+</script>
+
+</body>
+</html>
